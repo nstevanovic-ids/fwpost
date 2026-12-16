@@ -203,7 +203,7 @@ if C.get('coverAt') is not None:
     tr = TW / TH
     cw, ch_ = (round(h * tr), h) if w / h > tr else (w, round(w / tr))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{OUT}/bg.png', '-ss', f"{C['coverAt']}", '-i', C['src'], '-filter_complex',
-                    f"[1:v]trim=end_frame=1,crop={cw}:{ch_}:{x + (w - cw) // 2}:{y + (h - ch_) // 2},scale={TW}:{TH}:flags=lanczos,setsar=1[cov];"
+                    f"[1:v]trim=end_frame=1,setpts=PTS-STARTPTS,crop={cw}:{ch_}:{x + (w - cw) // 2}:{y + (h - ch_) // 2},scale={TW}:{TH}:flags=lanczos,setsar=1[cov];"
                     f"[0:v]scale=1080:1920,setsar=1[bg];[bg][cov]overlay={TX}:{TY},format=rgb24",
                     '-frames:v', '1', f'{OUT}/couverture.png'], check=True)
 else:
